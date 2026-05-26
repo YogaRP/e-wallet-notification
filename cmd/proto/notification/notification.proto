@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package notification;
+
+option go_package = "./notification";
+
+// The notification service
+service NotificationService {
+  rpc SendNotification (SendNotificationRequest) returns (SendNotificationResponse);
+}
+
+message SendNotificationRequest {
+  string              template_name  = 1;
+  string              recipient    = 2;
+  map<string, string> placeholders = 3;
+}
+
+message SendNotificationResponse {
+  string message = 1;
+}
